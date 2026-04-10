@@ -1,0 +1,9 @@
+<div class="mastery-card">
+  <img
+    [src]="dataDragon.getChampionImageUrl(mastery?.championName)"
+    [alt]="mastery?.championName"
+  />
+  <p>{{ mastery?.championName }}</p>
+  <p>Maîtrise {{ mastery?.championLevel }}</p>
+  <p>{{ mastery?.championPoints | number }} pts</p>
+</div>

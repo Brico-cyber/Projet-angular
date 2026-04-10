@@ -1,0 +1,10 @@
+<div class="rank-card">
+  <h3>{{ label }}</h3>
+  <div *ngIf="rank; else unranked">
+    <p>{{ rank.tier }} {{ rank.rank }} — {{ rank.leaguePoints }} LP</p>
+    <p>{{ rank.wins }}V / {{ rank.losses }}D — {{ getWinrate() }}%</p>
+  </div>
+  <ng-template #unranked>
+    <p>Non classé</p>
+  </ng-template>
+</div>

@@ -1,0 +1,36 @@
+<div class="profile-page">
+  <div *ngIf="loading">Chargement...</div>
+  <div *ngIf="error">{{ error }}</div>
+
+  <div *ngIf="!loading && !error && summoner">
+
+    <div class="profile-header">
+      <img
+        [src]="dataDragon.getProfileIconUrl(summoner.profileIconId)"
+        alt="icon"
+        class="profile-icon"
+      />
+      <div>
+        <h1>{{ summoner.name }}</h1>
+        <span>Niveau {{ summoner.summonerLevel }}</span>
+      </div>
+      <button (click)="goToMatches()">Voir les parties</button>
+    </div>
+
+    <section>
+      <h2>Rangs</h2>
+      <div class="rank-cards">
+        <app-rank-card [rank]="getSoloRank()" [label]="'Solo/Duo'" />
+        <app-rank-card [rank]="getFlexRank()" [label]="'Flex'" />
+      </div>
+    </section>
+
+    <section>
+      <h2>Top Champions</h2>
+      <div class="mastery-cards">
+        <app-mastery-card *ngFor="let mastery of masteries" [mastery]="mastery" />
+      </div>
+    </section>
+
+  </div>
+</div>
